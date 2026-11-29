@@ -1,16 +1,24 @@
-# React + Vite
+# SeriesHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+אתר קטלוג סדרות שנבנה באמצעות React. האתר מאפשר להציג סדרות, לסנן ולמיין אותן, לשמור סדרות, להציג פרקים ולהצביע לכל פרק.
 
-Currently, two official plugins are available:
+## הרצת הפרויקט
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## תשובות לשאלות
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### שאלה 1
 
-## Expanding the Oxlint configuration
+בתקלה מספר 3 המשתנה votes גדל, אבל React לא ביצע רינדור מחדש מכיוון שזה היה משתנה רגיל. השימוש ב-useState מאפשר לשמור את הערך בין רינדורים ולעדכן את התצוגה כאשר משנים את הערך באמצעות setVotes.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### שאלה 2
+
+בחרתי להשתמש ב-id של הסדרה בתור key מכיוון שהוא ייחודי ואינו משתנה. לא כדאי להשתמש ב-index מכיוון שהמיקום של הסדרה במערך יכול להשתנות בעקבות סינון או מיון, ואז React עלול לשייך את ה-state לכרטיס הלא נכון.
+
+### שאלה 3
+
+יצרתי עותק של המערך באמצעות [...series] מכיוון שהפעולה sort משנה את המערך שעליו היא פועלת. אם הייתי ממיינת את המערך המקורי, הסדר המקורי של הסדרות היה משתנה ולא היה חוזר כאשר מכבים את כפתור המיון.
